@@ -77,9 +77,9 @@ ov.addEventListener("keydown",function(e){if(e.key==="Escape")ov.classList.remov
 document.getElementById("gx").onclick=function(){ov.classList.remove("on")};
 f.addEventListener("submit",function(e){
   e.preventDefault();btn.disabled=true;btn.textContent="Opening…";err.textContent="";var v=pw.value;
-  later(function(){return dec(v)}).then(function(html){try{sessionStorage.setItem("pw",v)}catch(_){}location.hash="2";show(html)},
+  later(function(){return dec(v)}).then(function(html){try{sessionStorage.setItem("pw:"+location.pathname,v)}catch(_){}location.hash="2";show(html)},
     function(x){err.textContent=why(x);btn.disabled=false;btn.textContent="Continue";pw.select()})});
-// A visitor who already entered the password this session goes straight in.
-try{var saved=sessionStorage.getItem("pw");if(saved)later(function(){return dec(saved)}).then(function(h){var n=location.hash;show(h);if(n)location.hash=n},function(){})}catch(_){}
+// A visitor who already entered the password this session goes straight in (one password per deck folder).
+try{var saved=sessionStorage.getItem("pw:"+location.pathname);if(saved)later(function(){return dec(saved)}).then(function(h){var n=location.hash;show(h);if(n)location.hash=n},function(){})}catch(_){}
 })();
 </script>
