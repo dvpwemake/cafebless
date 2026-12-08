@@ -3,8 +3,8 @@
 The whole deck is encrypted (AES-256-CTR, key = SHA-256 repeated ITER times over salt+password) and opened in the browser
 after the password; the encrypted deck is a separate file, deck.enc, fetched only after a password is typed. It uses no WebCrypto, so it works on plain http:// too. Casual protection for a landing page, not strong security.
 Usage: build.py <deck.html> <password> [<out dir> <url path> <title> <deck title>]   (the password is never written to disk)
-  root and /invest: build.py deck.html PW invest /invest/ "Tina's New Salon BP"
-  /business:        build.py business.html <password> business /business/ "Tina's New Salon" "Tina&rsquo;s New Salon"
+  /invest: build.py deck.html <password> invest /invest/ "Tina's New Salon BP"
+  /:       build.py business.html <password> . / "Tina's New Salon" "Tina&rsquo;s New Salon"
 Each folder gets index.html, deck.enc and (made by make-og-image.py) og-image.jpg."""
 import base64, os, re, sys
 import hashlib
