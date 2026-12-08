@@ -1,6 +1,18 @@
 # cafebless.com
 
-Password-gated investor deck. `build.py <deck.html> <password>` rebuilds `index.html` from the deck, `gate-snippet.html` and `aes-js.min.js` (aes-js 3.1.2, MIT). The password is not stored in this repo.
+Password-gated decks for Tina's new salon. Each folder holds `index.html` (slide 1 in the clear + the gate), `deck.enc` and the share image. No password is stored in this repo.
+
+| Address | Deck |
+|---|---|
+| `/` and `/invest/` | investor deck, 13 slides |
+| `/business/` | for customers and merchants, 10 slides, no fundraising: investor slides 9, 10, 12 dropped and the wording adapted by `adapt-business.py`; its own password |
+
+`build.py <deck.html> <password> [<out dir> <url path> <title> <deck title>]` builds one folder from a deck, `gate-snippet.html` and `aes-js.min.js` (aes-js 3.1.2, MIT); `make-og-image.py <cover.png> <folder>/og-image.jpg` makes its share image. The plain decks are never committed (this repo is public).
+
+```
+python3 adapt-business.py <investor-deck.html> <tmp>/business.html
+python3 build.py <tmp>/business.html <password> business /business/ "Tina's New Salon" "Tina&rsquo;s New Salon"
+```
 
 The gate uses no WebCrypto, so it works on plain http as well as https. It is casual protection for a landing page, not strong security.
 
